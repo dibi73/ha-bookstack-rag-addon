@@ -14,6 +14,7 @@ ignore = [
     "D203", # no-blank-line-before-class (incompatible with formatter)
     "D212", # multi-line-summary-first-line (incompatible with formatter)
     "D213", # multi-line-summary-second-line (contradicts D212; we put summary on first line)
+    "CPY001", # copyright header per file: this project does not use per-file notices (LICENSE only)
     "COM812", # incompatible with formatter
     "ISC001", # incompatible with formatter
     "RUF001", # German strings legitimately use en-dash/umlauts/non-ASCII chars
@@ -38,6 +39,7 @@ max-complexity = 25
     "ARG",     # unused fixture parameters are normal
     "D",       # docstring style is overkill for assertion-only test bodies
     "INP001",  # tests/ is intentionally not a package
+    "PLR0917", # pytest fixtures/tests take many fixtures as positional parameters by design
     "PLR2004", # magic numbers in assertions are usually clearer than constants
     "S101",    # `assert` IS the tool
     "S105",    # hardcoded "passwords" are fixture inputs, not real secrets
