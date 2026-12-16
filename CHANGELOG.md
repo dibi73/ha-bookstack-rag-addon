@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-16
+
+### Changed
+
+- `qdrant-client` 1.18.0 -> 1.20.1 to match the bundled Qdrant server
+  v1.20.2. The client calls used by the add-on (`get_collections`,
+  `create_collection`, `retrieve`, `upsert`, `set_payload`, `delete`,
+  `query_points`, `count`) are unchanged; tests pass.
+- Dev tooling: ruff 0.15.13 -> 0.17.7 (supersedes #40). The new `CPY001`
+  (copyright header) rule is ignored project-wide and `PLR0917` for tests
+  (pytest fixtures are positional by design).
+
 ## [0.5.6] - 2026-12-16
 
 ### Security
