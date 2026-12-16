@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- `sentence-transformers` 5.5.0 -> 5.6.1: fixes CVE-2026-68770 /
+  GHSA-jhr6-gm9c-rqjv (fixed upstream in 5.6.0). Major 6.0 is deliberately
+  not part of this update.
+
+### Changed
+
+- Dependency updates: fastapi 0.141.1, uvicorn 0.56.0,
+  python-frontmatter 1.3.0, Qdrant server image v1.20.2,
+  `docker/login-action` 4.8.0, `actions/setup-python` 7.1.0.
+
 ## [0.5.5] - 2026-09-07
 
 ### Added
