@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.6] - 2026-12-16
+
 ### Security
 
 - `sentence-transformers` 5.5.0 -> 5.6.1: fixes CVE-2026-68770 /
@@ -15,9 +17,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The image is now built with the BuildKit composite actions from
+  `home-assistant/builder` (`prepare-multi-arch-matrix`, `build-image`,
+  `publish-multi-arch-manifest`) instead of the retired all-in-one
+  `home-assistant/builder` action. aarch64 is built natively on an ARM
+  runner instead of under QEMU (#61).
+- `build.yaml` is gone; the base image is set directly in the Dockerfile
+  `FROM`. `io.hass.version`/`io.hass.arch` labels are now set by the build
+  action instead of being hard-coded in the Dockerfile.
+- Pull requests that touch the add-on now build the image (without
+  pushing), so a broken Dockerfile shows up before a release.
+- A generic multi-arch image `ghcr.io/dibi73/bookstack-rag-addon` is
+  published in addition to the per-arch images. `config.yaml` still uses
+  the per-arch `{arch}-bookstack-rag-addon` name for now.
 - Dependency updates: fastapi 0.141.1, uvicorn 0.56.0,
   python-frontmatter 1.3.0, Qdrant server image v1.20.2,
-  `docker/login-action` 4.8.0, `actions/setup-python` 7.1.0.
+  `actions/setup-python` 7.1.0.
 
 ## [0.5.5] - 2026-09-07
 
