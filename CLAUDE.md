@@ -45,7 +45,6 @@ ha-bookstack-rag-addon/
 ├── .github/workflows/       ← lint, test, build
 └── bookstack-rag/           ← der eigentliche Add-on (slug: bookstack_rag)
     ├── config.yaml          ← HA-Add-on-Manifest
-    ├── build.yaml           ← Multi-Arch BUILD_FROM
     ├── Dockerfile
     ├── rootfs/etc/s6-overlay/s6-rc.d/   ← s6-overlay v3 services
     ├── translations/        ← HA-Add-on-Optionen (DE/EN)
