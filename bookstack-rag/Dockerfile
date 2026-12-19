@@ -11,7 +11,7 @@
 #   docker build -t bookstack-rag-test bookstack-rag/
 # ==============================================================================
 
-FROM qdrant/qdrant:v1.20.2 AS qdrant_source
+FROM qdrant/qdrant:v1.20.4 AS qdrant_source
 
 # Multi-platform base image - BuildKit picks the right arch itself.
 FROM python:3.12-slim-bookworm
