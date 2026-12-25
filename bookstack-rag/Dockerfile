@@ -65,10 +65,11 @@ RUN pip install --no-cache-dir --break-system-packages -r /tmp/requirements.txt 
 
 # Pre-download the default embedding model into the image so the add-on's
 # first start is fast and predictable. Users who configure a different
-# model pay the download cost on first run only.
+# model pay the download cost on first run only. The encode() call makes
+# the build fail if the model loads but cannot embed (see 0.5.8).
 ENV HF_HOME=/usr/local/share/huggingface
 RUN mkdir -p "$HF_HOME" \
-    && python3 -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('nomic-ai/nomic-embed-text-v1.5', trust_remote_code=True)"
+    && python3 -c "from sentence_transformers import SentenceTransformer; m = SentenceTransformer('nomic-ai/nomic-embed-text-v1.5', trust_remote_code=False); assert m.encode(['build check']).shape == (1, 768)"
 
 # qdrant binary from the upstream image — pinned to match qdrant-client.
 COPY --from=qdrant_source /qdrant/qdrant /usr/local/bin/qdrant

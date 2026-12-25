@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.8] - 2026-12-26
+
+### Fixed
+
+- Embedding failed on every call in images built since mid-September
+  (including 0.5.7): `'NomicBertModel' object has no attribute
+  'get_extended_attention_mask'`. nomic-embed-text-v1.5's bundled model code
+  uses a helper that transformers 5.17 removed, and the image installs the
+  latest transformers. The embedder now loads transformers' native NomicBert
+  (`trust_remote_code=False`), which produces bit-identical vectors, so
+  existing Qdrant indexes stay valid. Models transformers cannot load natively
+  still fall back to their bundled code.
+- The image build now embeds one test sentence, so a model that loads but
+  cannot embed fails the build instead of the running add-on.
+
+### Changed
+
+- sentence-transformers 5.6.1 -> 6.3.0 (#67), watchdog 6.0.0 -> 7.1.1 (#66),
+  httpx 0.28.1 -> 0.29.0 (#68), bundled Qdrant server v1.20.2 -> v1.20.4 (#69).
+
 ## [0.5.7] - 2026-12-16
 
 ### Changed
