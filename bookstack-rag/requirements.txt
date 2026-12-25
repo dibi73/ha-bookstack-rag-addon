@@ -11,4 +11,4 @@ einops==0.8.2
 # Async HTTP client for the OpenAI-compatible LLM endpoint. Already
 # installed transitively by fastapi via starlette, but pinned here so
 # upgrades cannot silently break the streaming code path.
-httpx==0.28.1
+httpx==0.29.0
