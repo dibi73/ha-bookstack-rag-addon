@@ -41,7 +41,21 @@ class SentenceTransformerEmbedder:
         from sentence_transformers import SentenceTransformer  # noqa: PLC0415
 
         logger.info("Loading embedding model %s", self.model_name)
-        self._model = SentenceTransformer(self.model_name, trust_remote_code=True)
+        # Prefer the architecture implementations built into transformers.
+        # nomic-embed-text-v1.5 ships its own modeling code (auto_map), but
+        # that code calls PreTrainedModel helpers transformers 5.17+ removed,
+        # so with remote code every encode() fails. transformers has a native
+        # NomicBert that loads the same weights and yields identical vectors.
+        # Only models transformers cannot load natively fall back to their
+        # bundled code.
+        try:
+            self._model = SentenceTransformer(self.model_name, trust_remote_code=False)
+        except ValueError:
+            logger.info(
+                "%s cannot load natively; using its bundled model code",
+                self.model_name,
+            )
+            self._model = SentenceTransformer(self.model_name, trust_remote_code=True)
         logger.info(
             "Embedding model loaded — vector size %d",
             self._dimension(),
