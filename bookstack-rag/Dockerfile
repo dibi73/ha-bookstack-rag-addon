@@ -14,7 +14,7 @@
 FROM qdrant/qdrant:v1.20.4 AS qdrant_source
 
 # Multi-platform base image - BuildKit picks the right arch itself.
-FROM python:3.12-slim-bookworm
+FROM python:3.15-slim-bookworm
 
 ARG S6_OVERLAY_VERSION=3.2.0.2
 ARG TARGETARCH
